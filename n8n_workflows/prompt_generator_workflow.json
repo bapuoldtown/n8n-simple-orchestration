@@ -1,0 +1,86 @@
+{
+  "name": "prompt_generator_workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ai",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e54c8856-ca86-4caa-83af-aae98aca5c9e",
+      "name": "Webhook",
+      "webhookId": "0d27221a-5e3a-4982-b609-0429585b38ae"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:9100/ask",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{$json.body}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "6450e325-1a6e-47ed-bf9a-9ee68b0b4540",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "content": "The Webhook creates a dynamic prompt from the post payload exposed by the webhook endpoints\nThese are our available prompts so far\n\"available_prompts\": [\n            {\n                \"type\": \"explain\",\n                \"description\": \"Explain a topic clearly\",\n                \"params\": [\"topic\"]\n            },\n            {\n                \"type\": \"compare\",\n                \"description\": \"Compare two technologies\",\n                \"params\": [\"topic\", \"compare_to\"]\n            },\n            {\n                \"type\": \"code\",\n                \"description\": \"Generate code example\",\n                \"params\": [\"topic\"]\n            },\n            {\n                \"type\": \"interview\",\n                \"description\": \"FAANG interview questions\",\n                \"params\": [\"topic\"]\n            },\n            {\n                \"type\": \"roadmap\",\n                \"description\": \"Learning roadmap\",\n                \"params\": [\"topic\"]\n            },\n            {\n                \"type\": \"debug\",\n                \"description\": \"Debug code\",\n                \"params\": [\"topic\", \"code\", \"error\"]\n            },\n            {\n                \"type\": \"optimize\",\n                \"description\": \"Optimize code\",\n                \"params\": [\"topic\", \"code\"]\n            }\n        ]"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -432,
+        -176
+      ],
+      "typeVersion": 1,
+      "id": "54ffa6a2-2d63-419a-80d2-ed6892ce9d98",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "da424691-0935-438a-8e45-8c3962089923",
+  "meta": {
+    "instanceId": "0785e7f281af2c85894074949a1507e8d4605a0e54b52eea14ea71c810b4ee21"
+  },
+  "id": "0TtYY2aoz7OlmIfL",
+  "tags": []
+}

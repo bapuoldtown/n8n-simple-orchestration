@@ -1,0 +1,88 @@
+{
+  "name": "LocalOllaman8n",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "c1248c62-8273-4bc0-8e08-b4a44805506f",
+      "name": "When chat message received",
+      "webhookId": "f4c4b08d-5f28-4816-9167-2f1fa1bbfa13"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "f08b7127-6e2f-4266-8421-1ea8e4cd9399",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "=llama3.2",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        80,
+        112
+      ],
+      "id": "e163a82c-bfd1-4092-9aa1-0e60fd842b71",
+      "name": "Ollama Chat Model",
+      "credentials": {
+        "ollamaApi": {
+          "id": "FKg2f9MjDGznECgt",
+          "name": "Ollama account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "7d300b9b-57ed-4e44-89a2-c57355aab38e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0785e7f281af2c85894074949a1507e8d4605a0e54b52eea14ea71c810b4ee21"
+  },
+  "id": "JkA9LI171eNF19zb",
+  "tags": []
+}

@@ -1,0 +1,69 @@
+{
+  "name": "FastAPIOllama",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ai-analysis",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -368,
+        1424
+      ],
+      "id": "afd2f567-bf97-4fbd-aed8-792c19b98a9c",
+      "name": "Webhook",
+      "webhookId": "24dc64b5-006f-4d57-92fd-7682b62f72f4"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:9000/analyze",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"records\": [\n    {\"name\": \"Guri\", \"age\": 28, \"salary\": 120000},\n    {\"name\": \"Amit\", \"age\": 32, \"salary\": 150000},\n    {\"name\": \"Priya\", \"age\": 26, \"salary\": 95000},\n    {\"name\": \"Raj\", \"age\": 35, \"salary\": 180000}\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -160,
+        1424
+      ],
+      "id": "3c4c279a-b62b-470e-80b1-4ccc6fc11605",
+      "name": "HTTP Request"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "92ab47f1-1305-4b19-a859-e1c9bfe2b4dc",
+  "meta": {
+    "instanceId": "0785e7f281af2c85894074949a1507e8d4605a0e54b52eea14ea71c810b4ee21"
+  },
+  "id": "xIJpNwe2bxYfBZTJ",
+  "tags": []
+}
